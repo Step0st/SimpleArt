@@ -1,5 +1,5 @@
 public enum VIEW_KEY {
     VIEW_LOBBY,
     POPUP_PREVIEW,
-    POPUP_LOADING
+    POPUP_PREMIUM
 }
