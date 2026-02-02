@@ -6,8 +6,7 @@ using System.Threading;
 using System;
 using UnityEngine.EventSystems;
 
-public class SlideCarousel : MonoBehaviour, IBeginDragHandler, IEndDragHandler
-{
+public class SlideCarouselController : MonoBehaviour, IBeginDragHandler, IEndDragHandler{
     [Header("Banners")]
     [SerializeField] private BannersData bannersData;
     [Header("References")]
@@ -29,19 +28,12 @@ public class SlideCarousel : MonoBehaviour, IBeginDragHandler, IEndDragHandler
     private int currentSlideIndex = 0;
     private int totalSlides = 0;
     
-    private void Start()
-    {
-        banners = bannersData.banners;
-        Initialize();
-        StartAutoScroll();
-    }
     
-    private void Initialize()
-    {
+    public void Initialize() {
+        banners = bannersData.banners;
         totalSlides = banners.Length;
         InitializeBanners();
-        if (totalSlides == 0)
-        {
+        if (totalSlides == 0) {
             Debug.LogError("No slides found in content!");
             return;
         }
@@ -49,18 +41,17 @@ public class SlideCarousel : MonoBehaviour, IBeginDragHandler, IEndDragHandler
         dotsVisualizer.Initialize(totalSlides);
         scrollRect.onValueChanged.AddListener(OnScrollValueChanged);
         SetSlide(0, false);
+        
+        StartAutoScroll();
     }
     
-    private void InitializeBanners()
-    {
-        foreach (var banner in banners)
-        {
+    private void InitializeBanners() {
+        foreach (var banner in banners) {
             Instantiate(banner, content);
         }
     }
 
-    private void SetSlide(int index, bool animate = true)
-    {
+    private void SetSlide(int index, bool animate = true) {
         if (index < 0 || index >= totalSlides) return;
         
         currentSlideIndex = index;
@@ -68,8 +59,7 @@ public class SlideCarousel : MonoBehaviour, IBeginDragHandler, IEndDragHandler
         
         float targetNormalizedPositionX = (float)index / (totalSlides - 1);
 
-        if (animate)
-        {
+        if (animate) {
             DOTween.To(
                 () => scrollRect.horizontalNormalizedPosition,
                 x => scrollRect.horizontalNormalizedPosition = x,
@@ -81,74 +71,61 @@ public class SlideCarousel : MonoBehaviour, IBeginDragHandler, IEndDragHandler
                  StartAutoScroll();
              });
         }
-        else
-        {
+        else {
             scrollRect.horizontalNormalizedPosition = targetNormalizedPositionX;
             dotsVisualizer.SetActiveDot(currentSlideIndex);
             StartAutoScroll();
         }
     }
     
-    private async void StartAutoScroll()
-    {
+    private async void StartAutoScroll() {
         autoScrollCTS?.Cancel();
         autoScrollCTS = new CancellationTokenSource();
         
-        try
-        {
-            while (!autoScrollCTS.Token.IsCancellationRequested)
-            {
+        try {
+            while (!autoScrollCTS.Token.IsCancellationRequested) {
                 await UniTask.Delay(TimeSpan.FromSeconds(autoScrollInterval), 
                     cancellationToken: autoScrollCTS.Token);
                 
-                if (!isDragging)
-                {
+                if (!isDragging) {
                     int nextIndex = (currentSlideIndex + 1) % totalSlides;
                     SetSlide(nextIndex);
                 }
             }
         }
-        catch (OperationCanceledException)
-        {
-            Debug.Log("Auto scroll cancelled");
+        catch (OperationCanceledException) {
         }
     }
     
-    private void StopAutoScroll()
-    {
+    private void StopAutoScroll() {
         autoScrollCTS?.Cancel();
     }
     
-    private void OnScrollValueChanged(Vector2 value)
-    {
+    private void OnScrollValueChanged(Vector2 value) {
         float position = scrollRect.horizontalNormalizedPosition;
         float slideStep = 1f / (totalSlides - 1);
         int newIndex = Mathf.RoundToInt(position / slideStep);
         newIndex = Mathf.Clamp(newIndex, 0, totalSlides - 1);
         
-        if (newIndex != currentSlideIndex)
-        {
+        if (newIndex != currentSlideIndex) {
             currentSlideIndex = newIndex;
             dotsVisualizer.SetActiveDot(currentSlideIndex);
         }
     }
     
-    public void OnBeginDrag(PointerEventData eventData)
-    {
+    public void OnBeginDrag(PointerEventData eventData) {
         isDragging = true;
         StopAutoScroll();
         Debug.Log("Begin drag");
     }
     
-    public void OnEndDrag(PointerEventData eventData)
-    {
+    public void OnEndDrag(PointerEventData eventData) {
         isDragging = false;
         SetSlide(currentSlideIndex);
         Debug.Log($"End drag, target index: {currentSlideIndex}");
     }
     
-    private void OnDestroy()
-    {
+    private void OnDestroy() {
         StopAutoScroll();
         scrollRect.onValueChanged.RemoveListener(OnScrollValueChanged);
     }

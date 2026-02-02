@@ -356,6 +356,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8558914115432678745}
   - component: {fileID: 1132260024644760913}
+  - component: {fileID: 5713179685800522708}
   m_Layer: 5
   m_Name: SlideBackground
   m_TagString: Untagged
@@ -398,6 +399,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6167426761087157399}
   m_CullTransparentMesh: 1
+--- !u!114 &5713179685800522708
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6167426761087157399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding: {x: 0, y: 0, z: 0, w: 0}
+  m_Softness: {x: 0, y: 0}
 --- !u!1 &6771658967676535161
 GameObject:
   m_ObjectHideFlags: 0
