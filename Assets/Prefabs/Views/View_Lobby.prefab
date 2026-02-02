@@ -694,6 +694,7 @@ MonoBehaviour:
   slideCarrouselController: {fileID: 8651095001132488701}
   contentCardsController: {fileID: 236762114900085794}
   contentNavigationController: {fileID: 840578727256438219}
+  eachCardIsPremium: 4
 --- !u!114 &5742529080264890160
 MonoBehaviour:
   m_ObjectHideFlags: 0

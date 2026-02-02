@@ -17,6 +17,11 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: a323043ac215d644d9f5a3de35f1292f
   m_SerializeEntries:
+  - m_GUID: 2360b9099c741784396022f175fb1ae7
+    m_Address: Assets/Prefabs/Views/Popup_Premium.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 43a2bbcd205ddb242abb304e4ca5a9f3
     m_Address: Data/viewList
     m_ReadOnly: 0
@@ -24,6 +29,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7e3b8f0501fa3ea4a8140c3c089dba32
     m_Address: Assets/Prefabs/Views/View_Lobby.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cfdd7c2eb1748ab4cb23c1caf8e9a48d
+    m_Address: Assets/Prefabs/Views/Popup_ImagePreview.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

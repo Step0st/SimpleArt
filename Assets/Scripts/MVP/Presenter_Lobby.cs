@@ -1,4 +1,3 @@
-using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
@@ -19,6 +18,7 @@ public class Presenter_Lobby : Presenter{
     [SerializeField] private SlideCarouselController slideCarrouselController;
     [SerializeField] private ContentCardsController contentCardsController;
     [SerializeField] private ContentNavigationController contentNavigationController;
+    [SerializeField] private int eachCardIsPremium;
     
     public override void Initialize() {
     }
@@ -34,12 +34,17 @@ public class Presenter_Lobby : Presenter{
 
     private async UniTask LoadSprites() {
         await model_lobby.LoadSpritesAsync(10);
-        contentCardsController.SpawnContentCards(model_lobby.loadedSprites);
-        contentCardsController.OnCardClicked += OpenCardPreview;
+        contentCardsController.SpawnContentCards(model_lobby.loadedSprites, eachCardIsPremium);
+        contentCardsController.OnNormalCardClicked += OpenPreviewPopup;
+        contentCardsController.OnPremiumCardClicked += OpenPremiumPopup;
     }
 
-    private void OpenCardPreview(Sprite spriteToShow) {
+    private void OpenPreviewPopup(Sprite spriteToShow) {
         uiManager.OpenPopupAsync(VIEW_KEY.POPUP_PREVIEW, spriteToShow);
+    }
+    
+    private void OpenPremiumPopup(Sprite spriteToShow) {
+        uiManager.OpenPopupAsync(VIEW_KEY.POPUP_PREMIUM, spriteToShow);
     }
 
     protected override void OnClose() {

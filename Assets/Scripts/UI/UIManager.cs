@@ -127,48 +127,6 @@ public class UIManager : IUIManager, IInitializable{
         loadedPopup.OnOpen(objects);
     }
 
-    private View LoadingPopup = null;
-
-
-    public async UniTask OpenPageWithLoadingAsync(VIEW_KEY viewKey,
-        params object[] args) {
-        if (isTaskRunning) {
-            return;
-        }
-        isTaskRunning = true;
-
-        await InitializeLoading();
-        OpenPageAsync(viewKey, args).Forget();
-
-        isTaskRunning = false;
-    }
-
-    public async UniTask OpenPopupWithLoadingAsync(VIEW_KEY viewKey,
-        params object[] args) {
-        await InitializeLoading();
-        await OpenPageAsync(viewKey, args);
-    }
-
-    private async UniTask InitializeLoading() {
-        LoadingPopup = await LoadViewAsync(VIEW_KEY.POPUP_LOADING);
-
-        if (LoadingPopup == null) {
-            return;
-        }
-
-        LoadingPopup.Initialize();
-    }
-
-    public void OpenLoading(UniTask loadingTask, Action onComplete = null, Action onFailed = null) {
-        object[] args = {loadingTask, onComplete, onFailed};
-
-        LoadingPopup.OnOpen(args);
-    }
-
-    public void HideLoading() {
-        LoadingPopup = null;
-    }
-
     public void InitializeView(View view) {
         var model = view.GetComponent<Model>();
         var presenter = view.GetComponent<Presenter>();

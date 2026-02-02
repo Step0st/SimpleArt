@@ -14,8 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   keyList:
   - VIEW_LOBBY
+  - POPUP_PREVIEW
+  - POPUP_PREMIUM
   viewList:
   - m_AssetGUID: 7e3b8f0501fa3ea4a8140c3c089dba32
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 1
+  - m_AssetGUID: cfdd7c2eb1748ab4cb23c1caf8e9a48d
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 1
+  - m_AssetGUID: 2360b9099c741784396022f175fb1ae7
     m_SubObjectName: 
     m_SubObjectType: 
     m_EditorAssetChanged: 1
