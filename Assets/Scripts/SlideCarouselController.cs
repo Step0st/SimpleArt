@@ -34,7 +34,7 @@ public class SlideCarouselController : MonoBehaviour, IBeginDragHandler, IEndDra
         totalSlides = banners.Length;
         InitializeBanners();
         if (totalSlides == 0) {
-            Debug.LogError("No slides found in content!");
+            Debug.LogError("No slides found in BannersData!");
             return;
         }
         
@@ -47,7 +47,11 @@ public class SlideCarouselController : MonoBehaviour, IBeginDragHandler, IEndDra
     
     private void InitializeBanners() {
         foreach (var banner in banners) {
-            Instantiate(banner, content);
+            GameObject bannerInstance = Instantiate(banner, content);
+            RectTransform scrollRectTransform = scrollRect.GetComponent<RectTransform>();
+            float scrollRectWidth = scrollRectTransform.rect.width;
+            RectTransform bannerRect = bannerInstance.GetComponent<RectTransform>();
+            bannerRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, scrollRectWidth);
         }
     }
 
@@ -116,13 +120,11 @@ public class SlideCarouselController : MonoBehaviour, IBeginDragHandler, IEndDra
     public void OnBeginDrag(PointerEventData eventData) {
         isDragging = true;
         StopAutoScroll();
-        Debug.Log("Begin drag");
     }
     
     public void OnEndDrag(PointerEventData eventData) {
         isDragging = false;
         SetSlide(currentSlideIndex);
-        Debug.Log($"End drag, target index: {currentSlideIndex}");
     }
     
     private void OnDestroy() {
