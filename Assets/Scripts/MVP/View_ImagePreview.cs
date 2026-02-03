@@ -7,7 +7,7 @@ public class View_ImagePreview: View{
     public Action OnBackToLobby;
     
     [SerializeField] private Image img_previewImage;
-    [SerializeField] private Button btn_backToLobby;
+    [SerializeField] private CustomButton btn_backToLobby;
     public override void Initialize() {
         btn_backToLobby.onClick.AddListener(() => { OnBackToLobby(); });
     }

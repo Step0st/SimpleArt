@@ -14,7 +14,6 @@ public class Presenter_ImagePreview : Presenter{
         set => model_imagePreview = value as Model_ImagePreview;
     }
     
-    
     public override void Initialize() {
         view_imagePreview.OnBackToLobby += OnBackToLobby;
     }
