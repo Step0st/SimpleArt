@@ -1,4 +1,4 @@
-public enum PremiumType{
+public enum PremiumType {
     WEEK,
     MONTH,
     YEAR

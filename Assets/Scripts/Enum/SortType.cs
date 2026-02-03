@@ -1,4 +1,4 @@
-public enum SortType{
+public enum SortType {
     ALL,
     ODD,
     EVEN

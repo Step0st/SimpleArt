@@ -16,9 +16,3 @@ public static class DeviceTypeDetector
         return aspectRatio < TABLET_RATIO_TRESHOLD;
     }
 }
-
-public enum DeviceType
-{
-    Phone,
-    Tablet
-}
